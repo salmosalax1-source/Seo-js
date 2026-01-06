@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Chapters 7-9 Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --accent: #22c55e;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 20%, #1e293b, #0b1120 40%),
+                  radial-gradient(circle at 80% 0%, #0ea5e9 5%, #0b1120 35%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      padding: 32px 20px 12px;
+      text-align: center;
+    }
+    h1 { margin: 0 0 12px; letter-spacing: 0.03em; }
+    h2 { margin: 0 0 12px; }
+    h3 { margin: 0 0 8px; }
+    p  { margin: 4px 0 12px; color: var(--muted); }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(11, 17, 32, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    nav .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    nav a:hover { background: var(--border); color: #fff; }
+    nav .links { display: flex; gap: 6px; flex-wrap: wrap; }
+    main { max-width: 1100px; margin: 0 auto; padding: 0 20px 48px; }
+    section { margin: 28px 0; }
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #0ea5e9;
+      color: #0b1120;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .about-wrap img {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      object-fit: cover;
+      background: #0b1220;
+    }
+    ul { padding-left: 18px; margin: 8px 0 12px; }
+    li { margin: 4px 0; }
+    button {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 6px 6px 6px 0;
+      transition: transform 0.1s ease, box-shadow 0.2s ease;
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(0,0,0,0.3); }
+    pre, code {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      margin: 6px 0 12px;
+    }
+    .flex { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .muted { color: var(--muted); }
+    .inline-note { font-size: 13px; color: var(--muted); }
+    .highlight { color: var(--accent); font-weight: 700; }
+    footer {
+      text-align: center;
+      padding: 16px 12px 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.6);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer a { color: var(--text); text-decoration: none; font-weight: 600; }
+    footer a:hover { color: var(--accent); }
+    @media (max-width: 640px) {
+      .about-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-wrap">
+      <div class="links">
+        <a href="#home">Home</a>
+        <a href="#chapters">Chapters</a>
+        <a href="#about">About Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="badge">Weekly demo — Wednesday</div>
+    <h1>JavaScript Chapters 7, 8, 9 — Interactive Examples</h1>
+    <p>Objects • DOM (Document Object Model) • Events</p>
+  </header>
+
+  <main>
+    <section id="chapters">
+      <div class="card">
+        <div class="badge">Chapters</div>
+        <h2>Chapters 7, 8, 9 — Examples</h2>
+        <p class="muted">Use the nav: Home • Chapters • About Us</p>
+      </div>
+    </section>
+
+    <section id="ch7" class="card">
+      <div class="badge">Chapter 7 — Objects in JavaScript</div>
+      <h2>Object Creation, Access, Modification, JSON</h2>
+      <div class="grid">
+        <div>
+          <h3>Creating & Accessing</h3>
+          <button id="createObjectBtn">Create / Access Object</button>
+          <pre id="objectAccessOutput">Click the button to see dot vs bracket notation.</pre>
+        </div>
+        <div>
+          <h3>Modify & Add Properties</h3>
+          <button id="modifyObjectBtn">Modify Object</button>
+          <pre id="objectModifyOutput">Click to update properties and add new ones.</pre>
+        </div>
+        <div>
+          <h3>Methods & Loops</h3>
+          <button id="methodObjectBtn">Call Methods</button>
+          <pre id="objectMethodOutput">Will show greet() and a for...in loop.</pre>
+        </div>
+        <div>
+          <h3>Keys / Values / Entries</h3>
+          <button id="kveBtn">Show keys, values, entries</button>
+          <pre id="kveOutput">Uses Object.keys / values / entries.</pre>
+        </div>
+        <div>
+          <h3>JSON.parse</h3>
+          <button id="jsonParseBtn">Parse JSON</button>
+          <pre id="jsonParseOutput">Converts JSON string to JS object.</pre>
+        </div>
+        <div>
+          <h3>JSON.stringify</h3>
+          <button id="jsonStringifyBtn">Stringify Object</button>
+          <pre id="jsonStringifyOutput">Converts JS object to JSON string.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch8" class="card">
+      <div class="badge">Chapter 8 — Document Object Model</div>
+      <h2>Selecting Elements</h2>
+      <p class="muted">Each selector runs when the page loads and reports below.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Sample DOM</h3>
+          <ul id="sample-list">
+            <li class="dom-item">Item A</li>
+            <li class="dom-item">Item B</li>
+            <li class="dom-item special">Item C</li>
+          </ul>
+          <p class="inline-note">Selectors look for these elements.</p>
+        </div>
+        <div>
+          <h3>Selector Results</h3>
+          <pre id="domResults">Selectors will populate here.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch9" class="card">
+      <div class="badge">Chapter 9 — Events</div>
+      <h2>Create & Handle Events</h2>
+      <div class="grid">
+        <div>
+          <h3>Event Listener & Mouse Events</h3>
+          <button id="mouseBtn">Hover / Click me</button>
+          <pre id="mouseOutput">Mouse events will show here.</pre>
+          <p class="inline-note">Inline handler: <button onclick="inlineHello()">Inline Click</button></p>
+        </div>
+        <div>
+          <h3>Keyboard & Focus</h3>
+          <input id="keyboardInput" placeholder="Type here (keydown logs)" />
+          <input id="focusInput" placeholder="Focus/blur me" />
+          <pre id="keyboardOutput">Keyboard & focus status here.</pre>
+        </div>
+        <div>
+          <h3>Form Events</h3>
+          <form id="demoForm">
+            <input name="fullName" placeholder="Full name" required />
+            <input name="email" type="email" placeholder="Email" required />
+            <select name="course">
+              <option value="js">JavaScript</option>
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+            </select>
+            <button type="submit">Submit</button>
+          </form>
+          <pre id="formOutput">Submit, change, input events appear here.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="card">
+      <div class="badge">About Us</div>
+      <div class="about-wrap">
+        <img src="WhatsApp Image 2025-12-30 at 20.40.58.jpeg" alt="Profile" />
+        <div>
+          <h2>information student</h2>
+          <p> <strong>Name:Salmo SaalaX Abdirhiim</strong></p>
+          <p><strong>ID:</strong>c5240007   <strong>Phone:</strong> +252-61931058 · <strong>Email:</strong> salma.student@example.com</p>
+          <p><strong>University:</strong> Example University · <strong>Class:</strong> BSc Computer Science</p>
+          <p><strong>class:cm241</strong></p>
+          <p><strong>lucture:jamila</strong></p>
+          <p></p>
+            
+          </p>
+          <div class="flex">
+            <span class="pill">JavaScript</span>
+            <span class="pill">HTML</span>
+            <span class="pill">CSS</span>
+            <span class="pill">DOM</span>
+            <span class="pill">Event Handling</span>
+          </div>
+          <p class="inline-note">References (at least 2): 
+            <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">MDN JavaScript</a> · 
+            <a href="https://javascript.info/" target="_blank">JavaScript.info</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+  <footer>
+    <div>© 2026 JS Demo — Objects · DOM · Events</div>
+    <div style="margin-top:6px;">
+      <a href="#home">Home</a> ·
+      <a href="#chapters">Chapters</a> ·
+      <a href="#about">About Us</a>
+    </div>
+  </footer>
+</body>
+</html>
